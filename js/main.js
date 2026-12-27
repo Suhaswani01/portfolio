@@ -1,125 +1,149 @@
-/* ----- NAVIGATION BAR FUNCTION ----- */
-function myMenuFunction(){
-  var menuBtn = document.getElementById("myNavMenu");
+/* ----- MOBILE NAVIGATION MENU ----- */
+function myMenuFunction() {
+    const menuBtn = document.getElementById("myNavMenu");
+    const menuIcon = document.getElementById("menuIcon");
+    const toggleBtn = document.querySelector(".nav-menu-btn");
 
-  if(menuBtn.className === "nav-menu"){
-    menuBtn.className += " responsive";
-  } else {
-    menuBtn.className = "nav-menu";
-  }
+    const isOpen = menuBtn.classList.toggle("responsive");
+    if (menuIcon) {
+        menuIcon.className = isOpen ? "uil uil-times" : "uil uil-bars";
+    }
+    if (toggleBtn) {
+        toggleBtn.setAttribute("aria-expanded", String(isOpen));
+    }
 }
-let ex = document.getElementById("ex")
-ex.addEventListener("mouse",function(){
-    ex.style.fontSize = "70px";
-    
+
+document.querySelectorAll(".nav-menu .nav-link").forEach((link) => {
+    link.addEventListener("click", () => {
+        const menuBtn = document.getElementById("myNavMenu");
+        const menuIcon = document.getElementById("menuIcon");
+        const toggleBtn = document.querySelector(".nav-menu-btn");
+        if (menuBtn && menuBtn.classList.contains("responsive")) {
+            menuBtn.classList.remove("responsive");
+            if (menuIcon) menuIcon.className = "uil uil-bars";
+            if (toggleBtn) toggleBtn.setAttribute("aria-expanded", "false");
+        }
+    });
 });
 
-
-/* ----- ADD SHADOW ON NAVIGATION BAR WHILE SCROLLING ----- */
-window.onscroll = function() {headerShadow()};
+/* ----- HEADER SHADOW ON SCROLL ----- */
+window.addEventListener("scroll", headerShadow);
 
 function headerShadow() {
-  const navHeader =document.getElementById("header");
+    const navHeader = document.getElementById("header");
+    if (!navHeader) return;
 
-  if (document.body.scrollTop > 50 || document.documentElement.scrollTop >  50) {
-
-    navHeader.style.boxShadow = "0 1px 6px rgba(0, 0, 0, 0.1)";
-    navHeader.style.height = "70px";
-    navHeader.style.lineHeight = "70px";
-
-  } else {
-
-    navHeader.style.boxShadow = "none";
-    navHeader.style.height = "90px";
-    navHeader.style.lineHeight = "90px";
-
-  }
+    if (window.scrollY > 40) {
+        navHeader.style.boxShadow = "0 4px 18px rgba(20, 24, 48, 0.08)";
+        navHeader.style.height = "70px";
+    } else {
+        navHeader.style.boxShadow = "none";
+        navHeader.style.height = "82px";
+    }
 }
-
 
 /* ----- TYPING EFFECT ----- */
-var typingEffect = new Typed(".typedText",{
-  strings : ["Coder","Full Stack Developer","Web Developer"],
-  loop : true,
-  typeSpeed : 100, 
-  backSpeed : 80,
-  backDelay : 2000
-})
-
-
-/* ----- ## -- SCROLL REVEAL ANIMATION -- ## ----- */
-const sr = ScrollReveal({
-      origin: 'top',
-      distance: '80px',
-      duration: 2000,
-      reset: true     
-})
-
-/* -- HOME -- */
-sr.reveal('.featured-text-card',{})
-sr.reveal('.featured-name',{delay: 100})
-sr.reveal('.featured-text-info',{delay: 200})
-sr.reveal('.featured-text-btn',{delay: 200})
-sr.reveal('.social_icons',{delay: 200})
-sr.reveal('.featured-image',{delay: 300})
-
-
-/* -- PROJECT BOX -- */
-sr.reveal('.project-box',{interval: 200})
-
-/* -- HEADINGS -- */
-sr.reveal('.top-header',{})
-
-/* ----- ## -- SCROLL REVEAL LEFT_RIGHT ANIMATION -- ## ----- */
-
-/* -- ABOUT INFO & CONTACT INFO -- */
-const srLeft = ScrollReveal({
-origin: 'left',
-distance: '80px',
-duration: 2000,
-reset: true
-})
-
-srLeft.reveal('.about-info',{delay: 100})
-srLeft.reveal('.contact-info',{delay: 100})
-
-/* -- ABOUT SKILLS & FORM BOX -- */
-const srRight = ScrollReveal({
-origin: 'right',
-distance: '80px',
-duration: 2000,
-reset: true
-})
-
-srRight.reveal('.skills-box',{delay: 100})
-srRight.reveal('.form-control',{delay: 100})
-
-
-
-/* ----- CHANGE ACTIVE LINK ----- */
-
-const sections = document.querySelectorAll('section[id]')
-
-function scrollActive() {
-const scrollY = window.scrollY;
-
-sections.forEach(current =>{
-  const sectionHeight = current.offsetHeight,
-      sectionTop = current.offsetTop - 50,
-    sectionId = current.getAttribute('id')
-
-  if(scrollY > sectionTop && scrollY <= sectionTop + sectionHeight) { 
-
-      document.querySelector('.nav-menu a[href*=' + sectionId + ']').classList.add('active-link')
-
-  }  else {
-
-    document.querySelector('.nav-menu a[href*=' + sectionId + ']').classList.remove('active-link')
-
-  }
-})
+if (typeof Typed !== "undefined") {
+    new Typed(".typedText", {
+        strings: [
+            "Software Engineer",
+            "Java & Spring Boot Developer",
+            "Microservices Developer",
+            "Full Stack Developer"
+        ],
+        loop: true,
+        typeSpeed: 80,
+        backSpeed: 50,
+        backDelay: 1800
+    });
 }
 
+/* ----- SCROLL REVEAL ANIMATION ----- */
+if (typeof ScrollReveal !== "undefined") {
+    const sr = ScrollReveal({
+        origin: "top",
+        distance: "40px",
+        duration: 900,
+        reset: false
+    });
 
-window.addEventListener('scroll', scrollActive)
+    sr.reveal(".featured-text-card", {});
+    sr.reveal(".featured-greeting", { delay: 80 });
+    sr.reveal(".featured-name", { delay: 140 });
+    sr.reveal(".featured-text-info", { delay: 200 });
+    sr.reveal(".featured-text-btn", { delay: 260 });
+    sr.reveal(".social_icons", { delay: 300 });
+    sr.reveal(".featured-image", { delay: 220 });
+    sr.reveal(".top-header", {});
+    sr.reveal(".experience-card", { delay: 100 });
+    sr.reveal(".project-card", { interval: 140 });
+    sr.reveal(".edu-card", { interval: 140 });
 
+    const srLeft = ScrollReveal({
+        origin: "left",
+        distance: "40px",
+        duration: 900,
+        reset: false
+    });
+    srLeft.reveal(".about-info", { delay: 100 });
+    srLeft.reveal(".contact-info", { delay: 100 });
+
+    const srRight = ScrollReveal({
+        origin: "right",
+        distance: "40px",
+        duration: 900,
+        reset: false
+    });
+    srRight.reveal(".skills-grid", { delay: 100 });
+    srRight.reveal(".form-control", { delay: 100 });
+}
+
+/* ----- ACTIVE NAV LINK ON SCROLL ----- */
+const sections = document.querySelectorAll("section[id]");
+
+function scrollActive() {
+    const scrollY = window.scrollY;
+
+    sections.forEach((current) => {
+        const sectionHeight = current.offsetHeight;
+        const sectionTop = current.offsetTop - 110;
+        const sectionId = current.getAttribute("id");
+        const navLink = document.querySelector(`.nav-menu a[href="#${sectionId}"]`);
+        if (!navLink) return;
+
+        if (scrollY >= sectionTop && scrollY < sectionTop + sectionHeight) {
+            navLink.classList.add("active-link");
+        } else {
+            navLink.classList.remove("active-link");
+        }
+    });
+}
+
+window.addEventListener("scroll", scrollActive);
+
+/* ----- CONTACT FORM (MAILTO HANDLER) ----- */
+const contactForm = document.getElementById("contactForm");
+const formStatus = document.getElementById("formStatus");
+
+if (contactForm) {
+    contactForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const name = document.getElementById("contactName").value.trim();
+        const email = document.getElementById("contactEmail").value.trim();
+        const message = document.getElementById("contactMessage").value.trim();
+
+        if (!name || !email || !message) {
+            if (formStatus) formStatus.textContent = "Please fill in all fields.";
+            return;
+        }
+
+        const subject = encodeURIComponent(`Portfolio Inquiry from ${name}`);
+        const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\n${message}`);
+        window.location.href = `mailto:suhaswani001@gmail.com?subject=${subject}&body=${body}`;
+
+        if (formStatus) {
+            formStatus.textContent = "Opening your email client…";
+        }
+        contactForm.reset();
+    });
+}
